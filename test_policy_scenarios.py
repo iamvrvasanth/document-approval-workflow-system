@@ -1,6 +1,8 @@
 import os,tempfile,json
 with tempfile.TemporaryDirectory() as d:
     os.environ["POLICY_DB"]=os.path.join(d,"scenarios.db")
+    os.environ.pop("DATABASE_URL",None)
+    os.environ["ENABLE_LLM"]="false"
     os.environ.pop("OPENAI_API_KEY",None)
     import main as m
     cases=[
