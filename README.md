@@ -31,9 +31,7 @@ KEY_IT=YZIahLhugqsgmtph_R0YS78OSFihdLIvnEdqtuJao5g
 KEY_HR=X1AFHNTbAKVd7AriIsYP9Cv_SwxSVf2WWMHI50sDrzg
 KEY_LEGAL=cyOni8V4d7ucwkr3ro6CzM9Ordf71bFGgS7YsHVjKj0
 KEY_APPROVER=hVNZkTtgLG9EhDFmw-FECJc_01WWZLGE1OFT-uP3w7Q
-KEY_ADMIN=<set-your-admin-key>
-ENABLE_LLM=true
-GROQ_API_KEY=<your-groq-api-key>
+
 ```
 ### End-to-end test scenario
 
