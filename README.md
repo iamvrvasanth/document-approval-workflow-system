@@ -21,12 +21,20 @@ Open the live application and enter the appropriate role key in **Role API Key**
 | Approver | `KEY_APPROVER` | View decision brief and audit; decide |
 | Admin | `KEY_ADMIN` | Maintenance; privileged operations (not distributed) |
 
+## Environment variables
+
+Create a `.env` file in the project root:
+
+```env
 KEY_SUBMITTER=3znHFwxmSykVr92gzXbzfRc5w7YtSNBuEbeAn42WMno
 KEY_IT=YZIahLhugqsgmtph_R0YS78OSFihdLIvnEdqtuJao5g
 KEY_HR=X1AFHNTbAKVd7AriIsYP9Cv_SwxSVf2WWMHI50sDrzg
 KEY_LEGAL=cyOni8V4d7ucwkr3ro6CzM9Ordf71bFGgS7YsHVjKj0
 KEY_APPROVER=hVNZkTtgLG9EhDFmw-FECJc_01WWZLGE1OFT-uP3w7Q
-
+KEY_ADMIN=<set-your-admin-key>
+ENABLE_LLM=true
+GROQ_API_KEY=<your-groq-api-key>
+```
 ### End-to-end test scenario
 
 1. Connect as Submitter. Create a new policy with title **Remote Working Security Policy – Interview Test**, source **Synthetic test**, and paste:
