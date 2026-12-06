@@ -4,6 +4,8 @@ with tempfile.TemporaryDirectory() as directory:
     os.environ["POLICY_DB"]=os.path.join(directory,"test.db")
     for user in ["submitter","it","hr","legal","approver","admin"]:
         os.environ["KEY_"+user.upper()]="test-"+user
+    os.environ.pop("DATABASE_URL",None)
+    os.environ["ENABLE_LLM"]="false"
     os.environ.pop("OPENAI_API_KEY",None)
     from main import app
     client=TestClient(app)
