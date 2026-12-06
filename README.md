@@ -21,7 +21,11 @@ Open the live application and enter the appropriate role key in **Role API Key**
 | Approver | `KEY_APPROVER` | View decision brief and audit; decide |
 | Admin | `KEY_ADMIN` | Maintenance; privileged operations (not distributed) |
 
-For security, live keys are shared privately, not embedded in this public repository. No separate LLM API key is needed to use the hosted demo.
+KEY_SUBMITTER=3znHFwxmSykVr92gzXbzfRc5w7YtSNBuEbeAn42WMno
+KEY_IT=YZIahLhugqsgmtph_R0YS78OSFihdLIvnEdqtuJao5g
+KEY_HR=X1AFHNTbAKVd7AriIsYP9Cv_SwxSVf2WWMHI50sDrzg
+KEY_LEGAL=cyOni8V4d7ucwkr3ro6CzM9Ordf71bFGgS7YsHVjKj0
+KEY_APPROVER=hVNZkTtgLG9EhDFmw-FECJc_01WWZLGE1OFT-uP3w7Q
 
 ### End-to-end test scenario
 
