@@ -97,7 +97,7 @@ def validate(text):
         try:
             if os.getenv("GEMINI_API_KEY"):
                 payload["model"]=os.getenv("GEMINI_MODEL","gemini-2.5-flash")
-            req=urllib.request.Request(("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" if os.getenv("GEMINI_API_KEY") else "https://api.groq.com/openai/v1/chat/completions" if os.getenv("GROQ_API_KEY") else "https://api.openai.com/v1/chat/completions"),data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+            req=urllib.request.Request(("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions" if os.getenv("GEMINI_API_KEY") else "https://api.groq.com/openai/v1/chat/completions" if os.getenv("GROQ_API_KEY") else "https://api.openai.com/v1/chat/completions"),data=json.dumps(payload).encode(),headers={"Authorization":"Bearer "+key,"Content-Type":"application/json","User-Agent":"PolicyApproval/1.0 (Python HTTP client)","Accept":"application/json"})
             with urllib.request.urlopen(req,timeout=45) as res: result=json.load(res)
             items=json.loads(result["choices"][0]["message"]["content"])["findings"]
             by_id={x["id"]:x for x in items}
@@ -113,6 +113,11 @@ def validate(text):
         except Exception as e:
             mode="rule_based_fallback"
             provider_error={"type":type(e).__name__,"http_status":getattr(e,"code",None)}
+            if hasattr(e,"read"):
+                try:
+                    code=json.loads(e.read(4096)).get("error",{}).get("code")
+                    if isinstance(code,str) and len(code)<100 and all(ch.isalnum() or ch in "_-" for ch in code): provider_error["code"]=code
+                except Exception: pass
     return {"mode":mode,"provider_error":provider_error,"recommendation":"reject_or_revise" if any(f["status"]=="conflicting" for f in findings) else "approve_candidate" if all(f["status"]=="aligned" for f in findings) else "manual_review_or_revision","findings":findings,"readiness_percent":round(100*sum(f["status"]=="aligned" for f in findings)/len(RULES)),"requires_human_verification":True}
 
 @app.get("/health")
