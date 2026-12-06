@@ -23,7 +23,7 @@ Open the live application and enter the appropriate role key in **Role API Key**
 
 ## Environment variables
 
-Create a `.env` file in the project root:
+These are Role Api keys
 
 ```env
 KEY_SUBMITTER=3znHFwxmSykVr92gzXbzfRc5w7YtSNBuEbeAn42WMno
